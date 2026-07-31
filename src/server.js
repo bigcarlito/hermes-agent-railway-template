@@ -11,6 +11,7 @@ import {
 import { getModelUiConfig, setDefaultModel } from "./config.js";
 import { ENV_FILE, getEnvUiConfig, isPlatformConfigured, loadEnvMap, upsertEnvVars } from "./env.js";
 import { getDefaultModel } from "./config.js";
+import { ensureApiServerKey } from "./ensure-api-key.js";
 import {
   getHermesVersion,
   isHermesReady,
@@ -21,6 +22,8 @@ import {
 import { createProxies, getTelegramWebhookPath, proxyWeb } from "./proxy.js";
 import { renderSetupHtml } from "./setup-html.js";
 import { validateSetupValues } from "./validate-setup.js";
+
+ensureApiServerKey();
 
 const app = express();
 app.use(express.json({ limit: "2mb" }));

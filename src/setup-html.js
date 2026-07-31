@@ -184,7 +184,7 @@ export function renderSetupHtml() {
     <details class="accordion optional">
       <summary>Optional — HTTP API and webhooks <span class="hint" style="display:inline;margin:0">· for apps and scripts</span></summary>
       <div class="accordion-body">
-        <p class="hint">Use this if you want to call Hermes over HTTP instead of Telegram. Set an API password on public URLs.</p>
+        <p class="hint">The HTTP API is enabled on this public Railway URL. An <code>API_SERVER_KEY</code> is generated automatically on first boot if missing — set or rotate it here. Clients must send <code>Authorization: Bearer &lt;key&gt;</code>.</p>
         <div class="grid">
           <div class="field">${labelHtml("API_SERVER_KEY", "API password", "API_SERVER_KEY")}<input id="API_SERVER_KEY" autocomplete="off" placeholder="long random string" /></div>
           <div class="field">

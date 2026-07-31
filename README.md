@@ -1,6 +1,8 @@
 # Hermes Agent Railway Template (v2)
 
-One-click deploy for [Hermes Agent](https://github.com/NousResearch/hermes-agent) **v2026.5.16** (v0.14.0) on [Railway](https://railway.com), with a built-in setup UI at `/setup`.
+**Community-maintained** one-click deploy for [Hermes Agent](https://github.com/NousResearch/hermes-agent) **v2026.7.30** on [Railway](https://railway.com), with a built-in setup UI at `/setup`.
+
+This is **not** an official Nous Research deployment path. Prefer the [official Docker guide](https://hermes-agent.nousresearch.com/docs/user-guide/docker) for the canonical container setup. Review this template (maintenance, pinned Hermes version in [`Dockerfile`](Dockerfile), and the public HTTP wrapper) before using it.
 
 [![Deploy on Railway](https://railway.com/button.svg)](https://railway.com/deploy/hermes-agent-1?referralCode=uXzB-u&utm_medium=integration&utm_source=template&utm_campaign=generic)
 
@@ -36,7 +38,16 @@ This is a **v2 greenfield** template. Use a **new Railway service** and a **new 
 
 This template does **not** run the interactive terminal `hermes` TUI on the server.
 
-Docs: [Telegram](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram) · [Messaging gateway](https://hermes-agent.nousresearch.com/docs/user-guide/messaging) · [Team Telegram guide](https://hermes-agent.nousresearch.com/docs/guides/team-telegram-assistant)
+Docs: [Telegram](https://hermes-agent.nousresearch.com/docs/user-guide/messaging/telegram) · [Messaging gateway](https://hermes-agent.nousresearch.com/docs/user-guide/messaging) · [Docker](https://hermes-agent.nousresearch.com/docs/user-guide/docker) · [Team Telegram guide](https://hermes-agent.nousresearch.com/docs/guides/team-telegram-assistant)
+
+## Security (public Railway URL)
+
+The wrapper proxies Hermes on a **public** HTTPS URL. Matching the official Docker guidance:
+
+- `API_SERVER_ENABLED=true` is set automatically (internal bind on `127.0.0.1:8642`; the wrapper exposes it publicly).
+- **`API_SERVER_KEY` is required.** On first boot, the wrapper generates a random key into `${HERMES_HOME}/.env` if one is missing. View or rotate it under `/setup` → Optional — HTTP API.
+- Call the API with `Authorization: Bearer <API_SERVER_KEY>`. Without a valid key, Hermes rejects API requests.
+- Prefer messaging allowlists (`TELEGRAM_ALLOWED_USERS`, etc.) and keep `GATEWAY_ALLOW_ALL_USERS=false` unless you accept the risk.
 
 ## Configuration model
 
@@ -73,11 +84,11 @@ Default is long polling (no public webhook URL required). For webhook mode, set 
 | `GET /v1/models` | Models list |
 | `POST /v1/chat/completions` | Chat |
 
-Set **`API_SERVER_KEY`** in `/setup` on any public URL.
+Use the generated or user-set **`API_SERVER_KEY`** for all `/v1/*` and authenticated Hermes API routes.
 
 ## Updating Hermes
 
-Bump `HERMES_REF` in [`Dockerfile`](Dockerfile) (e.g. `v2026.5.16`) and redeploy. For a clean upgrade, use a new volume and re-run `/setup`.
+Bump `HERMES_REF` in [`Dockerfile`](Dockerfile) (e.g. `v2026.7.30`) and redeploy. For a clean upgrade, use a new volume and re-run `/setup`.
 
 ## Maintainer notes
 
