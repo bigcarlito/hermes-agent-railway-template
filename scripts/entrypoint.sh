@@ -36,4 +36,9 @@ if [ -d "$INSTALL_DIR/skills" ]; then
   python3 "$INSTALL_DIR/tools/skills_sync.py" || true
 fi
 
+# Optional: Hermes WebUI, served on its own Railway domain -> target port 8787
+if [ -x "$HERMES_HOME/scripts/start-webui.sh" ]; then
+  bash "$HERMES_HOME/scripts/start-webui.sh" || true
+fi
+
 exec "$@"
