@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim
 
 ARG HERMES_REPO=https://github.com/NousResearch/hermes-agent.git
-ARG HERMES_REF=v1.0.7
+ARG HERMES_REF=v1.0.8
 
 # Hermes requires Node >= 20 (better-sqlite3, camoufox-js, etc.).
 # Debian bookworm's nodejs package is v18 — install Node 22 from NodeSource.
