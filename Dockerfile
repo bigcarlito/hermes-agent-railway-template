@@ -17,7 +17,7 @@ RUN apt-get update \
     libffi-dev \
     ripgrep \
     build-essential \
-    && curl -fsSL https://deb.nodesource.com/setup_22.x | bash - \
+    && curl -fsSL https://deb.nodesource.com/setup_26.x | bash - \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends nodejs \
     && rm -rf /var/lib/apt/lists/* \
     && node --version && npm --version
@@ -35,7 +35,8 @@ ENV VIRTUAL_ENV=/opt/hermes/.venv
 ENV PATH="/opt/hermes/.venv/bin:/root/.local/bin:${PATH}"
 
 RUN uv pip install -e ".[messaging,cron,mcp,pty]"
-RUN npm install --omit=dev
+RUN npm install -g pnpm@12.15.0 \
+    && pnpm install --frozen-lockfile --prod --filter .
 RUN if [ -d /opt/hermes/scripts/whatsapp-bridge ]; then \
     cd /opt/hermes/scripts/whatsapp-bridge && npm install --omit=dev; \
     fi
