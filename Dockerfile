@@ -1,7 +1,7 @@
 FROM debian:bookworm-slim
 
 ARG HERMES_REPO=https://github.com/NousResearch/hermes-agent.git
-ARG HERMES_REF=v2026.7.30
+ARG HERMES_REF=v1.0.7
 
 # Hermes requires Node >= 20 (better-sqlite3, camoufox-js, etc.).
 # Debian bookworm's nodejs package is v18 — install Node 22 from NodeSource.
@@ -34,7 +34,7 @@ RUN uv venv .venv
 ENV VIRTUAL_ENV=/opt/hermes/.venv
 ENV PATH="/opt/hermes/.venv/bin:/root/.local/bin:${PATH}"
 
-RUN uv pip install -e ".[messaging,cron,mcp,pty,honcho]"
+RUN uv pip install -e ".[messaging,cron,mcp,pty]"
 RUN npm install --omit=dev
 RUN if [ -d /opt/hermes/scripts/whatsapp-bridge ]; then \
     cd /opt/hermes/scripts/whatsapp-bridge && npm install --omit=dev; \
